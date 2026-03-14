@@ -1,2 +1,2 @@
 # Full-Stack-Task-Management-App
-Created with C# and MySQL
+Created with Typescript, C#, and MySQL
