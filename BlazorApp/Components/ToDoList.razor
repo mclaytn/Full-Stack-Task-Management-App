@@ -1,0 +1,57 @@
+@* A simple reusable to-do list component. *@
+
+<div class="todo-list">
+    <h2>@Title</h2>
+
+    <div class="todo-input">
+        <input @bind="newItemText" @onkeydown="HandleKeyDown" placeholder="Enter a task" />
+        <button @onclick="AddItem" disabled="@string.IsNullOrWhiteSpace(newItemText)">Add</button>
+    </div>
+
+    @if (items.Count == 0)
+    {
+        <p><em>No tasks yet.</em></p>
+    }
+    else
+    {
+        <ul class="todo-items">
+            @foreach (var item in items)
+            {
+                <li class="todo-item">
+                    <span>@item</span>
+                    <button class="delete" @onclick="() => DeleteItem(item)">Delete</button>
+                </li>
+            }
+        </ul>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public string Title { get; set; } = "To Do";
+
+    List<string> items = new();
+    string newItemText = string.Empty;
+
+    void AddItem()
+    {
+        if (string.IsNullOrWhiteSpace(newItemText))
+            return;
+
+        items.Add(newItemText.Trim());
+        newItemText = string.Empty;
+    }
+
+    void DeleteItem(string item)
+    {
+        items.Remove(item);
+    }
+
+    void HandleKeyDown(KeyboardEventArgs args)
+    {
+        if (args.Key == "Enter")
+        {
+            AddItem();
+        }
+    }
+}
